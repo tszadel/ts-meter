@@ -1,0 +1,32 @@
+{
+  "_comment": "Tarifs en dollars US par million de tokens (USD/MTok), API Anthropic directe (tarif « global », hors Batch). Clé = préfixe d'identifiant de modèle : la clé la plus longue qui préfixe l'id l'emporte. Pour mettre à jour : modifier ce fichier, ou copier-le dans <dossier de config Claude>/token-usage-pricing.json (prioritaire, survit aux mises à jour du mod).",
+  "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "verified_on": "2026-12-04",
+  "fallback_model": "claude-opus-5-5",
+  "models": {
+    "claude-fable-5-2":  { "input": 8,    "output": 40,   "cache_read": 0.20, "cache_write_5m": 10,    "cache_write_1h": 16,   "fast": { "input": 16, "output": 80 } },
+    "claude-mythos-5-2": { "input": 8,    "output": 40,   "cache_read": 0.20, "cache_write_5m": 10,    "cache_write_1h": 16,   "fast": { "input": 16, "output": 80 } },
+    "claude-fable-5-1":  { "input": 10,   "output": 50,   "cache_read": 0.25, "cache_write_5m": 12.5,  "cache_write_1h": 20 },
+    "claude-mythos-5-1": { "input": 10,   "output": 50,   "cache_read": 0.25, "cache_write_5m": 12.5,  "cache_write_1h": 20 },
+    "claude-fable-5":    { "input": 10,   "output": 50,   "cache_read": 1,    "cache_write_5m": 12.5,  "cache_write_1h": 20 },
+    "claude-mythos-5":   { "input": 10,   "output": 50,   "cache_read": 1,    "cache_write_5m": 12.5,  "cache_write_1h": 20 },
+    "claude-opus-5-5":   { "input": 4,    "output": 20,   "cache_read": 0.20, "cache_write_5m": 5,     "cache_write_1h": 8,    "fast": { "input": 8, "output": 40 } },
+    "claude-opus-5":     { "input": 5,    "output": 25,   "cache_read": 0.50, "cache_write_5m": 6.25,  "cache_write_1h": 10,   "fast": { "input": 10, "output": 50 } },
+    "claude-opus-4-8":   { "input": 5,    "output": 25,   "cache_read": 0.50, "cache_write_5m": 6.25,  "cache_write_1h": 10 },
+    "claude-opus-4-7":   { "input": 5,    "output": 25,   "cache_read": 0.50, "cache_write_5m": 6.25,  "cache_write_1h": 10 },
+    "claude-opus-4-6":   { "input": 5,    "output": 25,   "cache_read": 0.50, "cache_write_5m": 6.25,  "cache_write_1h": 10 },
+    "claude-opus-4-5":   { "input": 5,    "output": 25,   "cache_read": 0.50, "cache_write_5m": 6.25,  "cache_write_1h": 10 },
+    "claude-opus-4-1":   { "input": 15,   "output": 75,   "cache_read": 1.50, "cache_write_5m": 18.75, "cache_write_1h": 30 },
+    "claude-opus-4":     { "input": 15,   "output": 75,   "cache_read": 1.50, "cache_write_5m": 18.75, "cache_write_1h": 30 },
+    "claude-sonnet-5-5": { "input": 2,    "output": 10,   "cache_read": 0.10, "cache_write_5m": 2.5,   "cache_write_1h": 4 },
+    "claude-sonnet-5":   { "input": 2,    "output": 10,   "cache_read": 0.20, "cache_write_5m": 2.5,   "cache_write_1h": 4 },
+    "claude-sonnet-4-6": { "input": 3,    "output": 15,   "cache_read": 0.30, "cache_write_5m": 3.75,  "cache_write_1h": 6 },
+    "claude-sonnet-4-5": { "input": 3,    "output": 15,   "cache_read": 0.30, "cache_write_5m": 3.75,  "cache_write_1h": 6 },
+    "claude-sonnet-4":   { "input": 3,    "output": 15,   "cache_read": 0.30, "cache_write_5m": 3.75,  "cache_write_1h": 6 },
+    "claude-haiku-5-5":  {
+      "input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write_5m": 0.125, "cache_write_1h": 0.20,
+      "long_context": { "threshold_tokens": 100000, "input": 0.50, "output": 2.50, "cache_read": 0.05, "cache_write_5m": 0.625, "cache_write_1h": 1 }
+    },
+    "claude-haiku-4-5":  { "input": 1,    "output": 5,    "cache_read": 0.10, "cache_write_5m": 1.25,  "cache_write_1h": 2 }
+  }
+}

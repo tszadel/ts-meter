@@ -1,0 +1,13 @@
+{
+  "name": "ts-meter",
+  "description": "token-meter : suivi local de la consommation de tokens dans Claude Code.",
+  "owner": {
+    "name": "tszadel"
+  },
+  "plugins": [
+    {
+      "name": "token-meter",
+      "source": "./"
+    }
+  ]
+}

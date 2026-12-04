@@ -1,0 +1,30 @@
+{
+  "name": "token-meter",
+  "version": "0.1.0",
+  "description": "Suivi en direct de la consommation de tokens : barre de statut, journal JSONL local, /tokens et alertes de seuil.",
+  "author": {
+    "name": "tszadel"
+  },
+  "license": "Apache-2.0",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "alert_tokens": {
+      "type": "number",
+      "title": "Seuil d'alerte (tokens)",
+      "description": "Toast quand le cumul de la session dépasse ce nombre de tokens (input + output + cache). 0 désactive.",
+      "default": 5000000
+    },
+    "alert_usd": {
+      "type": "number",
+      "title": "Seuil d'alerte ($)",
+      "description": "Toast quand le coût estimé de la session dépasse ce montant en dollars. 0 désactive.",
+      "default": 5
+    },
+    "log_path": {
+      "type": "string",
+      "title": "Chemin du journal",
+      "description": "Fichier JSONL du journal. Vide : <dossier de config Claude>/token-usage.jsonl (~/.claude/token-usage.jsonl).",
+      "default": ""
+    }
+  }
+}
