@@ -83,6 +83,16 @@ describe('rapport', () => {
   })
 })
 
+describe('projets homonymes', () => {
+  test('deux dossiers de même nom restent séparés dans le rapport', async () => {
+    const line = (cwd: string, usd: number) =>
+      JSON.stringify({ ts: '2026-12-04T09:00:00Z', session: cwd, project: 'api', cwd, model: 'claude-opus-5-5', agent: null, input_tokens: 1, output_tokens: 1, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, cost_usd: usd, dedup_key: cwd, source: 'live' })
+    const text = buildReport(parseLog([line('/work/client-a/api', 1), line('/work/client-b/api', 2)].join('\n')), new Date('2026-12-04T12:00:00Z'), '/tmp/log.jsonl')
+    expect(text).toContain('/work/client-a/api')
+    expect(text).toContain('/work/client-b/api')
+  })
+})
+
 // --- Le mod chargé : relevé en direct, statut, alerte, /tokens -------------
 
 /** Un petit disque en mémoire derrière $.fs et $.process (pour `cat >>`). */

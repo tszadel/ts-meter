@@ -189,13 +189,15 @@ export function periodStarts(now: Date): { day: number; week: number; month: num
   return { day: day.getTime(), week: week.getTime(), month: month.getTime() }
 }
 
-function table(title: string, groups: Map<string, Totals>, limit = 8): string[] {
-  const rows = [...groups.entries()].sort((a, b) => b[1].usd - a[1].usd || b[1].tokens - a[1].tokens)
+function table(title: string, groups: Map<string, Totals>, limit = 8, label = (key: string) => key): string[] {
+  const rows = [...groups.entries()]
+    .sort((a, b) => b[1].usd - a[1].usd || b[1].tokens - a[1].tokens)
+    .map(([key, t]) => [label(key), t] as const)
   if (rows.length === 0) return []
   const lines = [`  ${title}`]
   for (const [name, t] of rows.slice(0, limit)) {
     lines.push(
-      `    ${name.padEnd(22).slice(0, 22)} ${fmtUsd(t.usd).padStart(9)}  ${fmtTokens(t.tokens).padStart(7)} tok` +
+      `    ${(name.length > 22 ? '…' + name.slice(-21) : name.padEnd(22))} ${fmtUsd(t.usd).padStart(9)}  ${fmtTokens(t.tokens).padStart(7)} tok` +
         `  (in ${fmtTokens(t.input)} · out ${fmtTokens(t.output)} · cache r ${fmtTokens(t.read)} / w ${fmtTokens(t.write)})`,
     )
   }
@@ -212,15 +214,22 @@ function section(label: string, entries: readonly LogEntry[]): string[] {
     const m = byModel.get(e.model) ?? zero()
     add(m, e)
     byModel.set(e.model, m)
-    const p = byProject.get(e.project) ?? zero()
+    // Un projet est identifié par son dossier complet : deux dossiers « api »
+    // de clients différents ne doivent pas être additionnés.
+    const projectKey = e.cwd !== '' ? e.cwd : e.project
+    const p = byProject.get(projectKey) ?? zero()
     add(p, e)
-    byProject.set(e.project, p)
+    byProject.set(projectKey, p)
   }
+  // Libellé court (dernier segment) sauf s'il est partagé : alors le chemin complet.
+  const shortCount = new Map<string, number>()
+  for (const key of byProject.keys()) shortCount.set(baseName(key), (shortCount.get(baseName(key)) ?? 0) + 1)
+  const projectLabel = (key: string) => ((shortCount.get(baseName(key)) ?? 0) > 1 ? key : baseName(key))
   if (all.n === 0) return [`${label} : aucune requête`, '']
   return [
     `${label} : ${fmtUsd(all.usd)} · ${fmtTokens(all.tokens)} tokens · ${all.n} requêtes`,
     ...table('par modèle', byModel),
-    ...table('par projet', byProject),
+    ...table('par projet', byProject, 8, projectLabel),
     '',
   ]
 }

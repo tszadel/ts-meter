@@ -290,6 +290,8 @@ async function importTranscripts($: $): Promise<string> {
   const existing = await readLog($)
   // Les sessions déjà suivies en direct ne sont pas réimportées (sinon double compte).
   const liveSessions = new Set(existing.filter(e => e.source === 'live').map(e => e.session))
+  // La session en cours est suivie en direct, même si sa première ligne n'est pas encore écrite.
+  liveSessions.add(await $.session.id())
   const seen = new Set(existing.filter(e => e.source === 'transcript').map(e => e.dedup_key))
 
   const projectsDir = `${claudeDir}/projects`
@@ -385,10 +387,11 @@ export const register: Register = (on, options) => {
   on('command.run', { command: 'tokens' }, async ($, e) => {
     try {
       await ensureContext($)
-      if (e.args.trim() === 'import') return { text: await importTranscripts($) }
-      // Attendre les relevés et écritures en cours avant de lire le journal.
+      // Attendre les relevés et écritures en cours avant de lire le journal
+      // (pour le rapport comme pour l'import, qui s'appuie sur les sessions déjà suivies).
       await Promise.allSettled([...pending])
       await writes
+      if (e.args.trim() === 'import') return { text: await importTranscripts($) }
       return { text: buildReport(await readLog($), new Date(await $.clock.now()), logPath) }
     } catch (err) {
       return { text: `token-meter : ${String(err)}` }
